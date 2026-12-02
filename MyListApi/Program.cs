@@ -1,0 +1,27 @@
+using MyListApi.Models;
+
+var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowFrontend", policy =>
+    {
+        policy.WithOrigins("http://localhost:5500")
+              .AllowAnyHeader()
+              .AllowAnyMethod();
+    });
+});
+var app = builder.Build();
+
+app.UseCors("AllowFrontend");
+
+var items = new List<Item>
+{
+    new Item { Id = 1, Name = "LEARN HTML" },
+    new Item { Id = 2, Name = "LEARN CSS" },
+    new Item { Id = 3, Name = "LEARN JS" }
+};
+
+app.MapGet("/items", () => items);
+
+
+app.Run();
