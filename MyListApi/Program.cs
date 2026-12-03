@@ -23,5 +23,16 @@ var items = new List<Item>
 
 app.MapGet("/items", () => items);
 
+// POST 
+app.MapPost("/items", (Item newItem) =>
+{
+    if (string.IsNullOrWhiteSpace(newItem.Name))
+    {
+        return Results.BadRequest("Item name cannot be empty.");
+    }
+    newItem.Id = items.Count + 1;
+    items.Add(newItem);
+    return Results.Created($"/items/{newItem.Id}", newItem);
+});
 
 app.Run();

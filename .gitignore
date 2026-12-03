@@ -1,28 +1,24 @@
-# .NET Build files
-bin/
-obj/
+# .NET
+**/bin/
+**/obj/
 
-# Visual Studio
+# IDE
 .vs/
+.vscode/
 *.user
 *.suo
-
-# VS Code
-.vscode/
-
-# Environment and secrets
-.env
-.env.*
-!.env.example
 
 # Logs
 *.log
 
-# Database (SQLite)
-*.db
-*.db-shm
-*.db-wal
+# Environment
+.env
+.env.*
+!.env.example
 
-# OS files
+# OS
 .DS_Store
 Thumbs.db
+
+# Node
+node_modules/
