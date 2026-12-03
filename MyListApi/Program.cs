@@ -31,6 +31,12 @@ app.MapPost("/items", (Item newItem) =>
         return Results.BadRequest("Item name cannot be empty.");
     }
     newItem.Id = items.Count + 1;
+    if (items.Any(i => i.Name.Equals(
+    newItem.Name.Trim(),
+    StringComparison.OrdinalIgnoreCase)))
+    {
+        return Results.Conflict("Item already exists.");
+    }
     items.Add(newItem);
     return Results.Created($"/items/{newItem.Id}", newItem);
 });

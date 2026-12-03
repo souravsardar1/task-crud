@@ -47,7 +47,10 @@ async function fetchItems() {
     }
 
 
-    //Post item
+    
+}
+
+//Post item
 
     itemForm.addEventListener("submit", async function(event) {
         event.preventDefault();
@@ -78,6 +81,5 @@ async function fetchItems() {
             alert("Error adding item. Please try again.");
         }
     });
-}
 
 fetchItems();
