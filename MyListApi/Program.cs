@@ -39,6 +39,20 @@ app.MapPost("/items", (Item newItem) =>
     }
     items.Add(newItem);
     return Results.Created($"/items/{newItem.Id}", newItem);
+
+    
+});
+
+//delete by id
+app.MapDelete("/items/{id:int}", (int id) =>
+{
+    var itemToDelete = items.FirstOrDefault(i => i.Id == id);
+    if (itemToDelete == null)
+    {
+        return Results.NotFound("Item not found.");
+    }
+    items.Remove(itemToDelete);
+    return Results.Ok(itemToDelete);
 });
 
 app.Run();

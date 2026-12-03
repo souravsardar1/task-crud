@@ -32,11 +32,23 @@ async function fetchItems() {
 
         itemList.innerHTML = '';
 
-        items.forEach(function(item) {
+        items.forEach(function (item) {
             const li = document.createElement('li');
 
             li.textContent = item.name;
+            
+            li.style.display = 'flex';
+            li.style.justifyContent = 'space-between';
 
+            //add delete button
+            const deleteButton = document.createElement('button');
+            deleteButton.textContent = 'Delete';
+
+            deleteButton.addEventListener('click', function () {
+                deleteItem(item.id);
+            });
+
+            li.appendChild(deleteButton);
             itemList.appendChild(li);
         });
 
@@ -47,16 +59,34 @@ async function fetchItems() {
     }
 
 
-    
+
 }
 
-//Post item
 
-    itemForm.addEventListener("submit", async function(event) {
+//delete funcion
+async function deleteItem(id) {
+    try {
+        const response = await fetch(`${API_URL}/${id}`, {
+            method: 'DELETE'
+        });
+
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
+
+        await fetchItems();
+    } catch (error) {
+        console.error('Error deleting item:', error);
+        alert("Error deleting item. Please try again.");
+    }
+}
+    //Post item
+
+    itemForm.addEventListener("submit", async function (event) {
         event.preventDefault();
         const name = itemInput.value.trim();
 
-        if(!name) {
+        if (!name) {
             alert("Please enter an item name.");
             return;
         }
@@ -82,4 +112,4 @@ async function fetchItems() {
         }
     });
 
-fetchItems();
+    fetchItems();
