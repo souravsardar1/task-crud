@@ -5,7 +5,9 @@ builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowFrontend", policy =>
     {
-        policy.WithOrigins("http://localhost:5500")
+        policy.WithOrigins("http://localhost:5500",
+        "https://task-crud-zcor.onrender.com"
+        )
               .AllowAnyHeader()
               .AllowAnyMethod();
     });
