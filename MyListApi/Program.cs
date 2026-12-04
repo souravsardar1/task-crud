@@ -43,6 +43,23 @@ app.MapPost("/items", (Item newItem) =>
     
 });
 
+//update using put
+
+app.MapPut("/items/{id:int}", (int id, Item updateItem) =>
+{
+    var item = items.FirstOrDefault(i => i.Id == id);
+    if (item == null)
+    {
+        return Results.NotFound("Item not found.");
+    }
+    if (string.IsNullOrWhiteSpace(updateItem.Name))
+    {
+        return Results.BadRequest("Item name cannot be empty.");
+    }
+    item.Name = updateItem.Name;
+    return Results.Ok(item);
+});
+
 //delete by id
 app.MapDelete("/items/{id:int}", (int id) =>
 {
