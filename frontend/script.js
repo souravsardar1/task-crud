@@ -18,7 +18,7 @@ const itemInput = document.getElementById('item-input');
 
 const itemList = document.getElementById('item-list');
 
-const API_URL = "http://localhost:5091/items";
+const API_URL = "https://task-crud-zcor.onrender.com/items";
 
 async function fetchItems() {
     try {
